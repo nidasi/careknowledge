@@ -15,15 +15,24 @@
                 </div>
             @endif
 
+            {{-- 選択中のタグを取得 --}}
+            @php
+                $selectedTag = $tags->firstWhere('id', request('tag_id'));
+            @endphp
+
             {{-- 検索フォーム --}}
-            <form method="GET" action="{{ route('knowledge-posts.index') }}" class ="mb-6 flex gap-2">
-                <input type="text" name="keyword" placeholder="タイトル検索" value="{{ request('keyword') }}"
-                    class= "border px-3 py-2 rounded w-full sm:w-1/3">
+            <form method="GET" action="{{ route('knowledge-posts.index') }}"
+                class ="mb-4 flex flex-col sm:flex-row gap-2">
+
+                <input type="text" name="keyword" placeholder="キーワードを入力" value="{{ request('keyword') }}"
+                    class= "border border-gray-300 px-3 py-2 rounded w-full sm:w-1/3 focus:border-blue-500 focus:ring-blue-500">
 
                 <button class="bg-gray-700 text-white px-4 py-2 rounded">
                     検索
                 </button>
             </form>
+
+            {{-- 選択中のタグを維持 --}}
 
             {{-- 新規投稿ボタン --}}
             <div class="mb-4">

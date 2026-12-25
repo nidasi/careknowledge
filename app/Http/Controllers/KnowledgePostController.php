@@ -13,13 +13,17 @@ class KnowledgePostController extends Controller
     {
         $query = KnowledgePost::with('user', 'resident', 'tags')
             ->published()
+            ->orderBy('published_at', 'desc')
             ->searchKeyword($request->keyword)
             ->searchTag($request->tag_id);
 
+        //検索結果の総件数
         $total = $query->count();
 
+        //10件ずつページネーション
         $posts = $query->paginate(10)->withQueryString();
 
+        //タグ一覧
         $tags = Tag::orderBy('tag_name')->get();
 
         return view('knowledge_posts.index', compact('posts', 'tags', 'total'));
