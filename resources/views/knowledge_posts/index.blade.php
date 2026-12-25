@@ -27,12 +27,19 @@
                 <input type="text" name="keyword" placeholder="キーワードを入力" value="{{ request('keyword') }}"
                     class= "border border-gray-300 px-3 py-2 rounded w-full sm:w-1/3 focus:border-blue-500 focus:ring-blue-500">
 
-                <button class="bg-gray-700 text-white px-4 py-2 rounded">
+                {{-- 選択中のタグを維持 --}}
+                @if (request()->filled('tag-id'))
+                    <input type="hidden" name="tag-id" value="{{ request('tag-id') }}">
+                @endif
+
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+
                     検索
+
                 </button>
             </form>
-
-            {{-- 選択中のタグを維持 --}}
+            
+            {{-- 検索結果表示 --}}
 
             {{-- 新規投稿ボタン --}}
             <div class="mb-4">
